@@ -17,7 +17,8 @@ How this script behaves (the bounty contract):
 
   * Run it as `python main.py` or `python3 main.py`.
   * It reads MAKEFUN_OUTPUT_DIR from the environment and writes the
-    poster there as output.png.
+    poster there as entry.png, the name the bounty requires
+    (/output/entry.png).
   * Standard library only; no network access; the same input always
     produces the same output bytes.
 
@@ -32,7 +33,7 @@ The validated bytes are written to a temporary file inside the output
 directory, flushed and fsynced, widened to mode 0644 (the grader reads
 the result as a different user, and mkstemp defaults to 0600), read back
 and byte-compared with the source, and only then atomically renamed to
-output.png.
+entry.png, the file the bounty judges at /output/entry.png.
 """
 
 import hashlib
@@ -48,7 +49,7 @@ IMAGE_DEPTH = 8
 IMAGE_COLOURS = (2, 6)
 IDAT_FLOOR = 10_000
 SOURCE_FILE = "entry.png"
-TARGET_FILE = "output.png"
+TARGET_FILE = "entry.png"
 
 SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
@@ -143,7 +144,7 @@ def check_png(blob):
 
 
 def deliver(blob, out_dir):
-    """Write `blob` to out_dir/output.png via a temp file + atomic rename."""
+    """Write `blob` to out_dir/entry.png via a temp file + atomic rename."""
     os.makedirs(out_dir, exist_ok=True)
     target = os.path.join(out_dir, TARGET_FILE)
     handle, tmp_name = tempfile.mkstemp(

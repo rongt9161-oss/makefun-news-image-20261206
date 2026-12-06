@@ -48,4 +48,4 @@ interlace, a full chunk walk with CRC checks, IEND present with no trailing
 bytes, and an IDAT payload of at least 10,000 bytes — then copies it
 through a temp file in the output directory (chmod 0644 before the atomic
 rename, flush + fsync, byte-compare against the source) and renames it to
-`output.png`.
+`entry.png`, the file the bounty judges at `/output/entry.png`.
